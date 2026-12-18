@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/gitea-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/gitea-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/gitea-steps) · [GitHub](https://github.com/webship/gitea-steps) · [Issues](https://github.com/webship/gitea-steps/issues) · [Releases](https://github.com/webship/gitea-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/gitea-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing **Gitea and Forgejo**, the open-source self-hosted Git forges, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. One pack serves both: Forgejo is a fork of Gitea that keeps its API and its addresses, and where the two
@@ -128,6 +132,16 @@ npx cucumber-js tests/features/issues.feature        # one feature
 CUCUMBER_TAGS=@milestones npx cucumber-js            # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/gitea-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-gitea`](https://webship.co/docs/webship-workspace/1.0.x/plugins/gitea) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-gitea#install).
+
 ## Steps
 
 ### Repositories
@@ -202,6 +216,19 @@ own step only.
   `cmd-tools-gitea-cli.sh <site> --tidy` removes them, or delete them as the managing account.
 - A refusal the forge answers with an error status (a repository an account may not see) makes the browser log a
   failed request: give those scenarios `@js-off`. A refused login answers 200 and needs none.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Gitea (the build makes them with its own tools).
+
+| User | Role in Gitea | What they can do |
+| --- | --- | --- |
+| `owner` | repository owner | Everything of the repository |
+| `member` | collaborator Write | Pushes, merges, manages issues |
+| `reader` | collaborator Read | Reads, opens issues |
+| `stranger` | (no access) | Refused private repository |
+
+Roles as Gitea documents them: https://docs.gitea.com/usage/permissions
 
 ## Test users
 
